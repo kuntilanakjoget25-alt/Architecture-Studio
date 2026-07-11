@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atelier Studio — Studio Arsitektur Modern & Mewah di Indonesia</title>
+<meta name="description" content="Atelier Studio adalah studio arsitektur premium yang merancang rumah modern, vila mewah, gedung perkantoran, resor, dan apartemen dengan pendekatan desain elegan, fungsional, dan berkelas.">
+<meta name="keywords" content="arsitek, studio arsitektur, desain interior, arsitektur mewah, rumah modern, vila mewah, jasa arsitek Indonesia">
+<meta property="og:title" content="Atelier Studio — Merancang Ruang, Membangun Masa Depan">
+<meta property="og:description" content="Studio arsitektur modern yang menghadirkan desain elegan, fungsional, dan berkelas.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --white:#FFFFFF;
+    --paper:#F3EEE5;
+    --stone:#CBC2B0;
+    --gray:#6F6A61;
+    --charcoal:#1B1A17;
+    --ink:#0B0A09;
+    --line: rgba(27,26,23,0.12);
+    --line-light: rgba(255,255,255,0.16);
+    --ease: cubic-bezier(.16,.84,.44,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--white);
+    color:var(--charcoal);
+    font-weight:300;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:500;letter-spacing:-0.01em;line-height:1.08;color:var(--ink);}
+  .mono{font-family:'JetBrains Mono',monospace; letter-spacing:0.02em;}
+  a{text-decoration:none;color:inherit;}
+  img{display:block;max-width:100%;}
+  section{position:relative;}
+  .wrap{max-width:1240px;margin:0 auto;padding:0 24px;}
+  @media(min-width:768px){.wrap{padding:0 48px;}}
+
+  ::selection{background:var(--ink);color:var(--paper);}
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--ink); outline-offset:3px;
+  }
+
+  /* ---------- Blueprint grid backdrop ---------- */
+  .blueprint-grid{
+    position:absolute; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size:48px 48px;
+    opacity:0.5;
+  }
+  .crosshair{position:absolute; width:16px; height:16px; z-index:2; opacity:0.55;}
+  .crosshair::before,.crosshair::after{content:'';position:absolute;background:var(--gray);}
+  .crosshair::before{width:100%;height:1px;top:50%;left:0;}
+  .crosshair::after{width:1px;height:100%;left:50%;top:0;}
+  .crosshair.tl{top:20px;left:20px;} .crosshair.tr{top:20px;right:20px;}
+  .crosshair.bl{bottom:20px;left:20px;} .crosshair.br{bottom:20px;right:20px;}
+
+  /* ---------- Scroll reveal ---------- */
+  .reveal{opacity:0; transform:translateY(28px); transition:opacity 0.9s var(--ease), transform 0.9s var(--ease);}
+  .reveal.is-visible{opacity:1; transform:translateY(0);}
+  .stagger .reveal:nth-child(1){transition-delay:0s;}
+  .stagger .reveal:nth-child(2){transition-delay:0.1s;}
+  .stagger .reveal:nth-child(3){transition-delay:0.2s;}
+  .stagger .reveal:nth-child(4){transition-delay:0.3s;}
+  .stagger .reveal:nth-child(5){transition-delay:0.4s;}
+  .stagger .reveal:nth-child(6){transition-delay:0.5s;}
+
+  @media (prefers-reduced-motion: reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+
+  /* ---------- Navbar ---------- */
+  .navbar{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:22px 24px;
+    transition:all 0.5s var(--ease);
+    background:transparent;
+  }
+  @media(min-width:768px){.navbar{padding:24px 48px;}}
+  .navbar.scrolled{
+    padding:14px 24px;
+    background:rgba(255,255,255,0.72);
+    backdrop-filter:blur(16px) saturate(160%);
+    -webkit-backdrop-filter:blur(16px) saturate(160%);
+    border-bottom:1px solid var(--line);
+  }
+  @media(min-width:768px){.navbar.scrolled{padding:16px 48px;}}
+  .logo{font-family:'Fraunces',serif; font-size:20px; font-weight:500; letter-spacing:0.01em; color:var(--white); transition:color 0.5s;}
+  .navbar.scrolled .logo{color:var(--ink);}
+  .logo span{font-style:italic; font-weight:400; color:var(--stone);}
+  .navbar.scrolled .logo span{color:var(--gray);}
+  .nav-links{display:none; gap:36px; align-items:center;}
+  @media(min-width:900px){.nav-links{display:flex;}}
+  .nav-links a{font-size:13px; letter-spacing:0.04em; color:rgba(255,255,255,0.85); transition:color 0.3s; position:relative;}
+  .navbar.scrolled .nav-links a{color:var(--charcoal);}
+  .nav-links a::after{content:'';position:absolute;bottom:-6px;left:0;width:0;height:1px;background:currentColor;transition:width 0.35s var(--ease);}
+  .nav-links a:hover::after{width:100%;}
+  .nav-cta{
+    display:none; align-items:center; gap:8px;
+    font-size:12px; letter-spacing:0.05em; padding:11px 22px;
+    border:1px solid rgba(255,255,255,0.5); border-radius:2px; color:var(--white);
+    transition:all 0.4s var(--ease);
+  }
+  @media(min-width:900px){.nav-cta{display:inline-flex;}}
+  .navbar.scrolled .nav-cta{border-color:var(--ink); color:var(--ink);}
+  .nav-cta:hover{background:var(--ink); color:var(--white) !important; border-color:var(--ink);}
+  .menu-btn{display:flex; flex-direction:column; gap:5px; width:26px; cursor:pointer; z-index:200; background:none;border:none;}
+  @media(min-width:900px){.menu-btn{display:none;}}
+  .menu-btn span{height:1px; width:100%; background:var(--white); transition:all 0.4s var(--ease);}
+  .navbar.scrolled .menu-btn span{background:var(--ink);}
+  .mobile-menu{
+    position:fixed; inset:0; background:var(--ink); z-index:150;
+    display:flex; flex-direction:column; justify-content:center; padding:24px 40px;
+    transform:translateY(-100%); transition:transform 0.6s var(--ease); gap:28px;
+  }
+  .mobile-menu.open{transform:translateY(0);}
+  .mobile-menu a{font-family:'Fraunces',serif; font-size:34px; color:var(--paper); font-weight:400;}
+  .mobile-menu .mono{color:var(--gray); font-size:12px; margin-bottom:12px; display:block;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    height:100vh; min-height:640px; position:relative; display:flex; align-items:flex-end;
+    background:linear-gradient(180deg, rgba(11,10,9,0.35) 0%, rgba(11,10,9,0.35) 40%, rgba(11,10,9,0.88) 100%),
+      url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1974&auto=format&fit=crop') center/cover no-repeat;
+    overflow:hidden;
+  }
+  .hero-content{position:relative; z-index:3; width:100%; padding:0 24px 88px;}
+  @media(min-width:768px){.hero-content{padding:0 48px 100px;}}
+  .hero-eyebrow{color:var(--stone); font-size:12px; letter-spacing:0.14em; margin-bottom:22px; display:flex; align-items:center; gap:10px;}
+  .hero-eyebrow::before{content:'';width:32px;height:1px;background:var(--stone);}
+  .hero h1{
+    color:var(--white); font-size:clamp(38px,7.6vw,88px); max-width:960px; font-weight:400;
+  }
+  .hero h1 em{font-style:italic; font-weight:400; color:var(--stone);}
+  .hero-sub{color:rgba(255,255,255,0.78); font-size:17px; max-width:480px; margin:26px 0 40px; font-weight:300;}
+  .hero-actions{display:flex; flex-wrap:wrap; gap:16px;}
+  .btn{
+    display:inline-flex; align-items:center; gap:10px; padding:16px 30px; font-size:13px; letter-spacing:0.05em;
+    border-radius:2px; transition:all 0.4s var(--ease); white-space:nowrap; font-family:'Inter',sans-serif;
+  }
+  .btn-primary{background:var(--white); color:var(--ink);}
+  .btn-primary:hover{background:var(--stone);}
+  .btn-outline{border:1px solid rgba(255,255,255,0.45); color:var(--white);}
+  .btn-outline:hover{background:rgba(255,255,255,0.12); border-color:var(--white);}
+  .btn-dark{border:1px solid var(--ink); color:var(--ink);}
+  .btn-dark:hover{background:var(--ink); color:var(--white);}
+  .scroll-cue{
+    position:absolute; right:24px; bottom:34px; z-index:3; display:none; flex-direction:column; align-items:center; gap:10px;
+  }
+  @media(min-width:768px){.scroll-cue{display:flex; right:48px;}}
+  .scroll-cue .line{width:1px; height:52px; background:rgba(255,255,255,0.3); position:relative; overflow:hidden;}
+  .scroll-cue .line::after{content:'';position:absolute; top:-100%; left:0; width:100%; height:100%; background:var(--white); animation:scrollLine 2.4s ease-in-out infinite;}
+  @keyframes scrollLine{0%{top:-100%;} 60%{top:100%;} 100%{top:100%;}}
+  .scroll-cue span{color:rgba(255,255,255,0.6); font-size:10px; letter-spacing:0.15em; writing-mode:vertical-rl;}
+
+  .floorplan-svg{position:absolute; top:14%; right:4%; width:min(38vw,340px); opacity:0.5; z-index:2;}
+  @media(max-width:767px){.floorplan-svg{display:none;}}
+  .floorplan-svg path,.floorplan-svg line, .floorplan-svg circle{
+    stroke:rgba(255,255,255,0.85); stroke-width:1; fill:none;
+    stroke-dasharray:1400; stroke-dashoffset:1400;
+    animation:draw 3.2s var(--ease) 0.4s forwards;
+  }
+  @keyframes draw{to{stroke-dashoffset:0;}}
+
+  /* ---------- Section headers ---------- */
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.12em; color:var(--gray);
+    display:flex; align-items:center; gap:12px; margin-bottom:20px; text-transform:uppercase;
+  }
+  .eyebrow::before{content:'';width:24px;height:1px;background:var(--gray);}
+  .section-head{max-width:640px; margin-bottom:64px;}
+  .section-head h2{font-size:clamp(30px,4.2vw,52px);}
+  .section-head p{color:var(--gray); margin-top:18px; font-size:16px; max-width:520px;}
+
+  section.pad{padding:110px 0;}
+  @media(max-width:767px){section.pad{padding:80px 0;}}
+  .bg-paper{background:var(--paper);}
+  .bg-ink{background:var(--ink); color:var(--paper);}
+  .bg-ink h2,.bg-ink h3,.bg-ink h4{color:var(--white);}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid; grid-template-columns:1fr; gap:56px; align-items:center;}
+  @media(min-width:900px){.about-grid{grid-template-columns:0.9fr 1.1fr; gap:80px;}}
+  .about-img-wrap{position:relative;}
+  .about-img-wrap img{width:100%; height:560px; object-fit:cover;}
+  .about-img-tag{
+    position:absolute; bottom:-1px; left:-1px; background:var(--white); padding:16px 20px;
+    border:1px solid var(--line); font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--gray);
+  }
+  .about-text p{font-size:17px; color:var(--charcoal); margin-bottom:20px; max-width:520px;}
+  .about-text p.lead{font-family:'Fraunces',serif; font-size:24px; font-style:italic; color:var(--ink); font-weight:400; max-width:560px; margin-bottom:28px;}
+  .stats-row{display:grid; grid-template-columns:repeat(2,1fr); gap:36px; margin-top:48px; border-top:1px solid var(--line); padding-top:36px;}
+  @media(min-width:600px){.stats-row{grid-template-columns:repeat(4,1fr);}}
+  .stat h3{font-size:clamp(28px,3.4vw,42px); color:var(--ink);}
+  .stat span{font-size:12px; color:var(--gray); letter-spacing:0.03em; display:block; margin-top:6px;}
+
+  /* ---------- Projects ---------- */
+  .project-grid{display:grid; grid-template-columns:1fr; gap:2px; background:var(--line);}
+  @media(min-width:640px){.project-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(min-width:1100px){.project-grid{grid-template-columns:repeat(3,1fr);}}
+  .project-card{background:var(--white); position:relative; overflow:hidden; cursor:pointer;}
+  .project-img{position:relative; height:340px; overflow:hidden;}
+  .project-img img{width:100%; height:100%; object-fit:cover; transition:transform 1.1s var(--ease);}
+  .project-card:hover .project-img img{transform:scale(1.06);}
+  .project-img::after{content:'';position:absolute; inset:0; background:linear-gradient(180deg, transparent 50%, rgba(11,10,9,0.55) 100%); opacity:0; transition:opacity 0.4s;}
+  .project-card:hover .project-img::after{opacity:1;}
+  .project-coord{
+    position:absolute; top:16px; left:16px; font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.03em;
+    color:rgba(255,255,255,0.9); background:rgba(11,10,9,0.4); backdrop-filter:blur(6px); padding:6px 10px; border-radius:2px;
+  }
+  .project-body{padding:26px 26px 30px;}
+  .project-body h3{font-size:22px; margin-bottom:6px;}
+  .project-loc{color:var(--gray); font-size:13px; margin-bottom:18px;}
+  .project-meta{display:flex; gap:22px; border-top:1px solid var(--line); padding-top:16px; margin-bottom:18px;}
+  .project-meta div span{display:block; font-size:10px; color:var(--gray); letter-spacing:0.06em; margin-bottom:4px; text-transform:uppercase;}
+  .project-meta div strong{font-family:'JetBrains Mono',monospace; font-weight:500; font-size:14px; color:var(--ink);}
+  .project-link{font-size:13px; display:inline-flex; align-items:center; gap:8px; color:var(--ink); border-bottom:1px solid var(--ink); padding-bottom:2px; transition:gap 0.3s;}
+  .project-link:hover{gap:12px;}
+
+  /* ---------- Services ---------- */
+  .service-list{border-top:1px solid var(--line);}
+  .service-row{
+    display:grid; grid-template-columns:auto 1fr; gap:20px; padding:32px 0; border-bottom:1px solid var(--line);
+    align-items:baseline; transition:padding-left 0.4s var(--ease);
+  }
+  @media(min-width:768px){.service-row{grid-template-columns:120px 1fr 1.2fr; gap:32px;}}
+  .service-row:hover{padding-left:14px;}
+  .service-code{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--stone); font-weight:500;}
+  .service-row h3{font-size:26px;}
+  .service-desc{color:var(--gray); font-size:15px; max-width:420px;}
+  @media(max-width:767px){.service-desc{grid-column:1/-1;}}
+
+  /* ---------- Process ---------- */
+  .timeline{position:relative; padding-left:0;}
+  .timeline-item{
+    display:grid; grid-template-columns:auto 1fr; gap:24px; padding:36px 0; border-bottom:1px solid var(--line-light);
+    position:relative;
+  }
+  @media(min-width:768px){.timeline-item{grid-template-columns:80px 1fr 1.4fr; gap:36px;}}
+  .timeline-item:last-child{border-bottom:none;}
+  .timeline-num{font-family:'JetBrains Mono',monospace; font-size:14px; color:var(--stone);}
+  .timeline-item h3{font-size:24px; color:var(--white);}
+  .timeline-desc{color:rgba(243,238,229,0.65); font-size:15px; max-width:440px;}
+  @media(max-width:767px){.timeline-desc{grid-column:1/-1;}}
+
+  /* ---------- Architects ---------- */
+  .arch-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:2px; background:var(--line);}
+  @media(min-width:768px){.arch-grid{grid-template-columns:repeat(4,1fr);}}
+  .arch-card{background:var(--white); padding-bottom:0;}
+  .arch-img{height:320px; overflow:hidden; filter:grayscale(45%); transition:filter 0.5s;}
+  .arch-card:hover .arch-img{filter:grayscale(0%);}
+  .arch-img img{width:100%; height:100%; object-fit:cover;}
+  .arch-info{padding:20px 4px;}
+  .arch-info h4{font-size:18px;}
+  .arch-info span{color:var(--gray); font-size:13px;}
+
+  /* ---------- Awards ---------- */
+  .award-list{border-top:1px solid var(--line);}
+  .award-row{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:26px 0; border-bottom:1px solid var(--line);}
+  .award-row h4{font-size:18px; font-weight:400; font-family:'Inter',sans-serif;}
+  .award-row .org{color:var(--gray); font-size:14px; margin-top:4px;}
+  .award-year{font-family:'JetBrains Mono',monospace; color:var(--stone); font-size:14px; white-space:nowrap;}
+
+  /* ---------- Testimonials ---------- */
+  .testi-track{display:flex; gap:2px; overflow-x:auto; scroll-snap-type:x mandatory; background:var(--line); padding-bottom:2px;
+    -ms-overflow-style:none; scrollbar-width:none;}
+  .testi-track::-webkit-scrollbar{display:none;}
+  .testi-card{
+    scroll-snap-align:start; flex:0 0 100%; background:var(--white); padding:48px 32px;
+  }
+  @media(min-width:768px){.testi-card{flex:0 0 calc(50% - 1px); padding:56px 48px;}}
+  .testi-quote{font-family:'Fraunces',serif; font-style:italic; font-size:clamp(19px,2.2vw,24px); color:var(--ink); margin-bottom:28px; font-weight:400;}
+  .testi-name{font-size:14px; font-weight:500;}
+  .testi-role{color:var(--gray); font-size:13px;}
+  .testi-nav{display:flex; gap:12px; margin-top:32px;}
+  .testi-btn{width:44px; height:44px; border:1px solid var(--line); border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; background:none; transition:all 0.3s;}
+  .testi-btn:hover{background:var(--ink); border-color:var(--ink); color:var(--white);}
+
+  /* ---------- FAQ ---------- */
+  .faq-item{border-bottom:1px solid var(--line);}
+  .faq-q{
+    display:flex; justify-content:space-between; align-items:center; padding:26px 0; cursor:pointer; gap:20px;
+    background:none; border:none; width:100%; text-align:left; font-family:'Fraunces',serif; font-size:19px; color:var(--ink);
+  }
+  .faq-icon{width:20px; height:20px; position:relative; flex-shrink:0;}
+  .faq-icon::before,.faq-icon::after{content:'';position:absolute; background:var(--ink); top:50%; left:50%; transform:translate(-50%,-50%);}
+  .faq-icon::before{width:100%; height:1px;}
+  .faq-icon::after{width:1px; height:100%; transition:transform 0.35s var(--ease);}
+  .faq-item.open .faq-icon::after{transform:translate(-50%,-50%) rotate(90deg) scale(0);}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height 0.5s var(--ease);}
+  .faq-a p{color:var(--gray); font-size:15px; padding-bottom:26px; max-width:640px;}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid; grid-template-columns:1fr; gap:56px;}
+  @media(min-width:900px){.contact-grid{grid-template-columns:1fr 1fr; gap:80px;}}
+  .form-row{display:grid; grid-template-columns:1fr; gap:22px; margin-bottom:22px;}
+  @media(min-width:600px){.form-row.two{grid-template-columns:1fr 1fr;}}
+  .field label{display:block; font-size:12px; letter-spacing:0.04em; color:var(--gray); margin-bottom:10px; text-transform:uppercase;}
+  .field input, .field select, .field textarea{
+    width:100%; border:none; border-bottom:1px solid var(--stone); background:transparent; padding:10px 2px; font-family:'Inter',sans-serif; font-size:16px; color:var(--ink);
+    transition:border-color 0.3s;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{border-color:var(--ink);}
+  .field textarea{resize:vertical; min-height:100px;}
+  .field.error input, .field.error textarea{border-color:#b23b2e;}
+  .field-error{color:#b23b2e; font-size:12px; margin-top:6px; display:none;}
+  .field.error .field-error{display:block;}
+  .submit-btn{margin-top:12px; border:none; cursor:pointer;}
+  .form-success{color:var(--gray); font-size:14px; margin-top:16px; display:none;}
+  .contact-info-item{display:flex; gap:18px; padding:22px 0; border-bottom:1px solid var(--line);}
+  .contact-info-item span.label{display:block; font-size:12px; color:var(--gray); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:6px;}
+  .contact-info-item p{font-size:16px; color:var(--ink);}
+  .map-embed{margin-top:32px; height:280px; filter:grayscale(100%) contrast(1.05); border:1px solid var(--line);}
+  .map-embed iframe{width:100%; height:100%; border:none;}
+
+  /* ---------- Footer ---------- */
+  footer{background:var(--ink); color:var(--paper); padding:80px 0 32px;}
+  .footer-top{display:grid; grid-template-columns:1fr; gap:48px; padding-bottom:56px; border-bottom:1px solid var(--line-light);}
+  @media(min-width:768px){.footer-top{grid-template-columns:1.4fr 1fr 1fr 1fr;}}
+  .footer-brand h3{color:var(--white); font-size:26px; margin-bottom:16px;}
+  .footer-brand p{color:rgba(243,238,229,0.6); font-size:14px; max-width:280px;}
+  .footer-col h5{font-size:12px; letter-spacing:0.08em; color:var(--stone); text-transform:uppercase; margin-bottom:20px;}
+  .footer-col a{display:block; color:rgba(243,238,229,0.75); font-size:14px; margin-bottom:12px; transition:color 0.3s;}
+  .footer-col a:hover{color:var(--white);}
+  .footer-bottom{display:flex; flex-direction:column; gap:16px; padding-top:32px; font-size:12px; color:rgba(243,238,229,0.45);}
+  @media(min-width:768px){.footer-bottom{flex-direction:row; justify-content:space-between;}}
+  .footer-social{display:flex; gap:20px;}
+  .footer-social a{color:rgba(243,238,229,0.6);}
+  .footer-social a:hover{color:var(--white);}
+
+  .fade-line{width:100%; height:1px; background:var(--line);}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#hero" class="logo">Atelier<span>.Studio</span></a>
+  <div class="nav-links">
+    <a href="#about">Tentang</a>
+    <a href="#projects">Proyek</a>
+    <a href="#services">Layanan</a>
+    <a href="#process">Proses</a>
+    <a href="#architects">Tim</a>
+    <a href="#contact">Kontak</a>
+  </div>
+  <a href="#contact" class="nav-cta">Konsultasi</a>
+  <button class="menu-btn" id="menuBtn" aria-label="Buka menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mono">MENU / 01—06</span>
+  <a href="#about">Tentang</a>
+  <a href="#projects">Proyek</a>
+  <a href="#services">Layanan</a>
+  <a href="#process">Proses</a>
+  <a href="#architects">Tim</a>
+  <a href="#contact">Kontak</a>
+</div>
+
+<!-- HERO -->
+<header class="hero" id="hero">
+  <div class="blueprint-grid"></div>
+  <div class="crosshair tl"></div><div class="crosshair tr"></div>
+  <div class="crosshair bl"></div><div class="crosshair br"></div>
+  <svg class="floorplan-svg" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 20 H220 V160 H160 V220 H20 Z"/>
+    <line x1="20" y1="20" x2="20" y2="220"/>
+    <line x1="90" y1="20" x2="90" y2="120"/>
+    <line x1="90" y1="120" x2="220" y2="120"/>
+    <line x1="160" y1="160" x2="160" y2="220"/>
+    <circle cx="55" cy="180" r="18"/>
+    <line x1="230" y1="20" x2="260" y2="20"/>
+    <line x1="230" y1="30" x2="260" y2="30"/>
+  </svg>
+  <div class="hero-content">
+    <div class="hero-eyebrow mono">ATELIER STUDIO — SEJAK 2011</div>
+    <h1>Merancang Ruang,<br><em>Membangun</em> Masa Depan.</h1>
+    <p class="hero-sub">Studio arsitektur modern yang menghadirkan desain elegan, fungsional, dan berkelas — dari hunian pribadi hingga bangunan komersial.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">Lihat Proyek</a>
+      <a href="#contact" class="btn btn-outline">Konsultasi</a>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="line"></div><span class="mono">SCROLL</span></div>
+</header>
+
+<!-- ABOUT -->
+<section class="pad" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?q=80&w=1974&auto=format&fit=crop" alt="Interior studio arsitektur Atelier Studio">
+        <div class="about-img-tag mono">STUDIO — JAKARTA, ID</div>
+      </div>
+      <div class="about-text reveal">
+        <div class="eyebrow">Tentang Kami</div>
+        <p class="lead">Kami percaya arsitektur yang baik lahir dari keseimbangan antara bentuk, fungsi, dan konteks.</p>
+        <p>Didirikan pada tahun 2011, Atelier Studio adalah studio arsitektur yang berfokus pada perancangan ruang hidup dan kerja yang bermakna. Setiap proyek kami dimulai dari mendengarkan — memahami kebutuhan, gaya hidup, dan visi klien sebelum menerjemahkannya ke dalam desain.</p>
+        <p>Dengan tim arsitek dan desainer interior berpengalaman, kami menangani proyek mulai dari hunian pribadi, vila, gedung komersial, hingga pengembangan resor berskala besar di seluruh Indonesia.</p>
+        <div class="stats-row">
+          <div class="stat"><h3 data-count="14">0</h3><span>Tahun Pengalaman</span></div>
+          <div class="stat"><h3 data-count="120">0</h3><span>Proyek Selesai</span></div>
+          <div class="stat"><h3 data-count="18">0</h3><span>Penghargaan</span></div>
+          <div class="stat"><h3 data-count="32">0</h3><span>Anggota Tim</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PROJECTS -->
+<section class="pad bg-paper" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Proyek Unggulan</div>
+      <h2>Karya yang berbicara<br>melalui ruang.</h2>
+      <p>Sebagian dari proyek residensial dan komersial yang telah kami rancang bersama klien di berbagai kota.</p>
+    </div>
+  </div>
+  <div class="project-grid stagger">
+
+    <article class="project-card reveal">
+      <div class="project-img">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1974&auto=format&fit=crop" alt="Modern House — hunian modern minimalis">
+        <div class="project-coord">S 6°12'05" E 106°49'12"</div>
+      </div>
+      <div class="project-body">
+        <h3>Modern House</h3>
+        <p class="project-loc">Bandung, Jawa Barat</p>
+        <div class="project-meta">
+          <div><span>Luas</span><strong>420 m²</strong></div>
+          <div><span>Tahun</span><strong>2023</strong></div>
+        </div>
+        <a href="#contact" class="project-link">Lihat Detail →</a>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-img">
+        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1974&auto=format&fit=crop" alt="Luxury Villa — vila mewah tropis">
+        <div class="project-coord">S 8°24'33" E 115°11'02"</div>
+      </div>
+      <div class="project-body">
+        <h3>Luxury Villa</h3>
+        <p class="project-loc">Ubud, Bali</p>
+        <div class="project-meta">
+          <div><span>Luas</span><strong>860 m²</strong></div>
+          <div><span>Tahun</span><strong>2024</strong></div>
+        </div>
+        <a href="#contact" class="project-link">Lihat Detail →</a>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-img">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2073&auto=format&fit=crop" alt="Office Building — gedung perkantoran modern">
+        <div class="project-coord">S 6°13'44" E 106°49'50"</div>
+      </div>
+      <div class="project-body">
+        <h3>Office Building</h3>
+        <p class="project-loc">Jakarta Selatan</p>
+        <div class="project-meta">
+          <div><span>Luas</span><strong>4.200 m²</strong></div>
+          <div><span>Tahun</span><strong>2022</strong></div>
+        </div>
+        <a href="#contact" class="project-link">Lihat Detail →</a>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-img">
+        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1974&auto=format&fit=crop" alt="Café — desain interior kafe modern">
+        <div class="project-coord">S 7°47'21" E 110°22'01"</div>
+      </div>
+      <div class="project-body">
+        <h3>Café</h3>
+        <p class="project-loc">Yogyakarta</p>
+        <div class="project-meta">
+          <div><span>Luas</span><strong>210 m²</strong></div>
+          <div><span>Tahun</span><strong>2023</strong></div>
+        </div>
+        <a href="#contact" class="project-link">Lihat Detail →</a>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-img">
+        <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?q=80&w=1974&auto=format&fit=crop" alt="Resort — resor mewah tepi pantai">
+        <div class="project-coord">S 8°45'19" E 116°02'47"</div>
+      </div>
+      <div class="project-body">
+        <h3>Resort</h3>
+        <p class="project-loc">Lombok, NTB</p>
+        <div class="project-meta">
+          <div><span>Luas</span><strong>2.5 ha</strong></div>
+          <div><span>Tahun</span><strong>2025</strong></div>
+        </div>
+        <a href="#contact" class="project-link">Lihat Detail →</a>
+      </div>
+    </article>
+
+    <article class="project-card reveal">
+      <div class="project-img">
+        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=1974&auto=format&fit=crop" alt="Apartment — apartemen urban premium">
+        <div class="project-coord">S 6°17'34" E 106°48'02"</div>
+      </div>
+      <div class="project-body">
+        <h3>Apartment</h3>
+        <p class="project-loc">Jakarta Pusat</p>
+        <div class="project-meta">
+          <div><span>Luas</span><strong>96 m²</strong></div>
+          <div><span>Tahun</span><strong>2024</strong></div>
+        </div>
+        <a href="#contact" class="project-link">Lihat Detail →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="pad" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Layanan</div>
+      <h2>Satu studio,<br>lini lengkap.</h2>
+      <p>Setiap layanan mengikuti standar dokumentasi teknis yang sama — dari sketsa awal hingga pengawasan lapangan.</p>
+    </div>
+    <div class="service-list stagger">
+      <div class="service-row reveal">
+        <span class="service-code mono">A—01</span>
+        <h3>Arsitektur</h3>
+        <p class="service-desc">Perancangan bangunan dari konsep hingga dokumen konstruksi, menyeimbangkan estetika, struktur, dan fungsi.</p>
+      </div>
+      <div class="service-row reveal">
+        <span class="service-code mono">A—02</span>
+        <h3>Desain Interior</h3>
+        <p class="service-desc">Penataan ruang dalam yang selaras dengan karakter arsitektural bangunan, material, dan pencahayaan.</p>
+      </div>
+      <div class="service-row reveal">
+        <span class="service-code mono">A—03</span>
+        <h3>Lanskap</h3>
+        <p class="service-desc">Desain area luar — taman, kolam, dan ruang terbuka — yang menyatu dengan lingkungan sekitar.</p>
+      </div>
+      <div class="service-row reveal">
+        <span class="service-code mono">A—04</span>
+        <h3>Renovasi</h3>
+        <p class="service-desc">Transformasi bangunan lama menjadi ruang yang relevan dengan kebutuhan masa kini tanpa kehilangan karakter aslinya.</p>
+      </div>
+      <div class="service-row reveal">
+        <span class="service-code mono">A—05</span>
+        <h3>Pengawasan Konstruksi</h3>
+        <p class="service-desc">Pendampingan langsung di lapangan untuk memastikan hasil akhir sesuai dengan gambar kerja dan standar kualitas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN PROCESS -->
+<section class="pad bg-ink" id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Proses Desain</div>
+      <h2>Lima tahap,<br>satu visi.</h2>
+      <p style="color:rgba(243,238,229,0.65);">Setiap proyek berjalan melalui alur kerja yang sama — terstruktur, transparan, dan terukur.</p>
+    </div>
+    <div class="timeline stagger">
+      <div class="timeline-item reveal">
+        <span class="timeline-num mono">01</span>
+        <h3>Konsultasi</h3>
+        <p class="timeline-desc">Diskusi awal untuk memahami kebutuhan, anggaran, lokasi, dan visi klien terhadap ruang yang diinginkan.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <span class="timeline-num mono">02</span>
+        <h3>Perencanaan</h3>
+        <p class="timeline-desc">Penyusunan konsep desain, studi lahan, dan perencanaan tata ruang awal berdasarkan hasil konsultasi.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <span class="timeline-num mono">03</span>
+        <h3>Desain 3D</h3>
+        <p class="timeline-desc">Visualisasi tiga dimensi yang detail agar klien dapat melihat dan menyempurnakan desain sebelum konstruksi dimulai.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <span class="timeline-num mono">04</span>
+        <h3>Konstruksi</h3>
+        <p class="timeline-desc">Pelaksanaan pembangunan dengan pengawasan berkala untuk menjaga kualitas dan ketepatan jadwal.</p>
+      </div>
+      <div class="timeline-item reveal">
+        <span class="timeline-num mono">05</span>
+        <h3>Penyelesaian</h3>
+        <p class="timeline-desc">Serah terima proyek beserta dokumentasi lengkap, siap dihuni atau dioperasikan oleh klien.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTS -->
+<section class="pad" id="architects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Tim Kami</div>
+      <h2>Temui Para Arsitek.</h2>
+      <p>Tim multidisiplin yang menggabungkan pengalaman internasional dengan pemahaman konteks lokal.</p>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="arch-grid stagger">
+      <div class="arch-card reveal">
+        <div class="arch-img"><img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=1974&auto=format&fit=crop" alt="Arsitek Principal Atelier Studio"></div>
+        <div class="arch-info"><h4>Raden Aditya</h4><span>Principal Architect</span></div>
+      </div>
+      <div class="arch-card reveal">
+        <div class="arch-img"><img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?q=80&w=1974&auto=format&fit=crop" alt="Kepala Desain Interior Atelier Studio"></div>
+        <div class="arch-info"><h4>Ayu Larasati</h4><span>Head of Interior</span></div>
+      </div>
+      <div class="arch-card reveal">
+        <div class="arch-img"><img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=1974&auto=format&fit=crop" alt="Arsitek Senior Atelier Studio"></div>
+        <div class="arch-info"><h4>Bima Nugraha</h4><span>Senior Architect</span></div>
+      </div>
+      <div class="arch-card reveal">
+        <div class="arch-img"><img src="https://images.unsplash.com/photo-1590649880765-91b1956b8276?q=80&w=1974&auto=format&fit=crop" alt="Arsitek Lanskap Atelier Studio"></div>
+        <div class="arch-info"><h4>Sekar Wulandari</h4><span>Landscape Architect</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section class="pad bg-paper" id="awards">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Penghargaan</div>
+      <h2>Pengakuan atas<br>karya kami.</h2>
+    </div>
+    <div class="award-list stagger">
+      <div class="award-row reveal">
+        <div><h4>Indonesian Architecture Award — Best Residential Design</h4><p class="org">Ikatan Arsitek Indonesia</p></div>
+        <span class="award-year mono">2025</span>
+      </div>
+      <div class="award-row reveal">
+        <div><h4>Asia Pacific Property Awards — Villa Category</h4><p class="org">International Property Media</p></div>
+        <span class="award-year mono">2024</span>
+      </div>
+      <div class="award-row reveal">
+        <div><h4>Green Building Design Excellence</h4><p class="org">Green Building Council Indonesia</p></div>
+        <span class="award-year mono">2023</span>
+      </div>
+      <div class="award-row reveal">
+        <div><h4>Best Commercial Architecture</h4><p class="org">Indonesia Design Award</p></div>
+        <span class="award-year mono">2022</span>
+      </div>
+      <div class="award-row reveal">
+        <div><h4>Emerging Studio of the Year</h4><p class="org">ARCASIA Awards for Architecture</p></div>
+        <span class="award-year mono">2021</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="pad" id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Testimoni</div>
+      <h2>Kata mereka<br>tentang kami.</h2>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="testi-track" id="testiTrack">
+      <div class="testi-card">
+        <p class="testi-quote">"Atelier Studio menerjemahkan gaya hidup keluarga kami menjadi rumah yang terasa personal, bukan sekadar indah dipandang."</p>
+        <p class="testi-name">Dimas Prasetyo</p>
+        <p class="testi-role">Pemilik, Modern House — Bandung</p>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"Detail dan komunikasi selama proses konstruksi sangat rapi. Hasil akhir vila kami melebihi ekspektasi."</p>
+        <p class="testi-name">Nadia Kusuma</p>
+        <p class="testi-role">Pemilik, Luxury Villa — Ubud</p>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"Tim Atelier memahami kebutuhan operasional gedung kantor kami sekaligus menghadirkan desain yang representatif."</p>
+        <p class="testi-name">Farhan Hidayat</p>
+        <p class="testi-role">Direktur, Office Building — Jakarta</p>
+      </div>
+      <div class="testi-card">
+        <p class="testi-quote">"Konsep resor kami di Lombok berjalan sesuai visi awal — elegan, ramah lingkungan, dan menghormati budaya lokal."</p>
+        <p class="testi-name">Made Wirawan</p>
+        <p class="testi-role">Pengembang, Resort — Lombok</p>
+      </div>
+    </div>
+    <div class="testi-nav">
+      <button class="testi-btn" id="testiPrev" aria-label="Sebelumnya">←</button>
+      <button class="testi-btn" id="testiNext" aria-label="Berikutnya">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="pad bg-paper" id="faq">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">FAQ</div>
+      <h2>Pertanyaan<br>yang sering diajukan.</h2>
+    </div>
+    <div class="faq-list" style="max-width:760px;">
+      <div class="faq-item">
+        <button class="faq-q"><span>Berapa lama proses desain hingga konstruksi selesai?</span><span class="faq-icon"></span></button>
+        <div class="faq-a"><p>Durasi bervariasi tergantung skala proyek. Rumah tinggal umumnya memakan waktu 8—14 bulan dari konsultasi awal hingga serah terima, sementara proyek komersial atau resor bisa memakan waktu 18—30 bulan.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Apakah Atelier Studio menangani perizinan bangunan?</span><span class="faq-icon"></span></button>
+        <div class="faq-a"><p>Ya, kami membantu proses pengurusan izin mendirikan bangunan (PBG) dan dokumen legal terkait sebagai bagian dari layanan arsitektur kami.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Apakah bisa hanya menggunakan jasa desain interior saja?</span><span class="faq-icon"></span></button>
+        <div class="faq-a"><p>Tentu. Layanan kami bersifat modular — Anda dapat menggunakan satu layanan saja, seperti desain interior atau lanskap, tanpa harus menggunakan paket lengkap.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Bagaimana cara memulai konsultasi dengan tim Atelier?</span><span class="faq-icon"></span></button>
+        <div class="faq-a"><p>Cukup isi formulir pada bagian kontak di halaman ini atau hubungi kami melalui email. Tim kami akan menghubungi Anda dalam 1x24 jam kerja untuk menjadwalkan sesi konsultasi awal.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q"><span>Apakah Atelier Studio menerima proyek di luar Jawa dan Bali?</span><span class="faq-icon"></span></button>
+        <div class="faq-a"><p>Ya, kami telah menangani proyek di berbagai wilayah Indonesia, termasuk Lombok, Sumatra, dan Sulawesi, dengan tim yang siap melakukan kunjungan lapangan.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="pad" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="eyebrow">Kontak</div>
+        <h2 style="font-size:clamp(30px,4vw,46px); margin-bottom:24px;">Mari mulai<br>proyek Anda.</h2>
+        <p style="color:var(--gray); max-width:420px; margin-bottom:8px;">Ceritakan visi ruang Anda kepada kami, dan tim Atelier Studio akan menghubungi Anda untuk sesi konsultasi awal tanpa biaya.</p>
+
+        <div class="contact-info-item">
+          <div><span class="label">Studio</span><p>Jl. Kemang Raya No. 88, Jakarta Selatan, Indonesia</p></div>
+        </div>
+        <div class="contact-info-item">
+          <div><span class="label">Email</span><p>hello@atelier.studio</p></div>
+        </div>
+        <div class="contact-info-item">
+          <div><span class="label">Telepon</span><p>+62 21 5555 0188</p></div>
+        </div>
+        <div class="map-embed">
+          <iframe src="https://www.google.com/maps?q=Kemang,Jakarta+Selatan&output=embed" loading="lazy" title="Lokasi Atelier Studio"></iframe>
+        </div>
+      </div>
+
+      <form class="reveal" id="contactForm" novalidate>
+        <div class="form-row two">
+          <div class="field" id="fieldName">
+            <label for="name">Nama Lengkap</label>
+            <input type="text" id="name" name="name" placeholder="Nama Anda">
+            <span class="field-error">Nama wajib diisi.</span>
+          </div>
+          <div class="field" id="fieldEmail">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="nama@email.com">
+            <span class="field-error">Masukkan alamat email yang valid.</span>
+          </div>
+        </div>
+        <div class="form-row two">
+          <div class="field" id="fieldPhone">
+            <label for="phone">Nomor Telepon</label>
+            <input type="tel" id="phone" name="phone" placeholder="+62">
+            <span class="field-error">Nomor telepon wajib diisi.</span>
+          </div>
+          <div class="field" id="fieldType">
+            <label for="type">Jenis Proyek</label>
+            <select id="type" name="type">
+              <option value="">Pilih jenis proyek</option>
+              <option>Rumah Tinggal</option>
+              <option>Vila</option>
+              <option>Gedung Komersial</option>
+              <option>Resor</option>
+              <option>Interior</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field" id="fieldMessage">
+            <label for="message">Ceritakan Proyek Anda</label>
+            <textarea id="message" name="message" placeholder="Lokasi, luas lahan, anggaran perkiraan, dan visi Anda..."></textarea>
+            <span class="field-error">Ceritakan sedikit tentang proyek Anda.</span>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-dark submit-btn">Kirim Pesan</button>
+        <p class="form-success" id="formSuccess">Terima kasih. Pesan Anda telah kami terima dan akan segera kami balas.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <h3>Atelier Studio</h3>
+        <p>Studio arsitektur modern yang menghadirkan desain elegan, fungsional, dan berkelas sejak 2011.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Navigasi</h5>
+        <a href="#about">Tentang</a>
+        <a href="#projects">Proyek</a>
+        <a href="#services">Layanan</a>
+        <a href="#process">Proses</a>
+      </div>
+      <div class="footer-col">
+        <h5>Layanan</h5>
+        <a href="#services">Arsitektur</a>
+        <a href="#services">Desain Interior</a>
+        <a href="#services">Lanskap</a>
+        <a href="#services">Renovasi</a>
+      </div>
+      <div class="footer-col">
+        <h5>Kontak</h5>
+        <a href="mailto:hello@atelier.studio">hello@atelier.studio</a>
+        <a href="tel:+622155550188">+62 21 5555 0188</a>
+        <a href="#contact">Jakarta Selatan, ID</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Atelier Studio. Seluruh hak cipta dilindungi.</span>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram">Instagram</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="Pinterest">Pinterest</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll state
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  menuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+
+  // Animated counters
+  const stats = document.querySelectorAll('.stat h3');
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.dataset.count, 10);
+        let current = 0;
+        const duration = 1400;
+        const startTime = performance.now();
+        function tick(now){
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          current = Math.floor(eased * target);
+          el.textContent = current;
+          if (progress < 1) requestAnimationFrame(tick);
+          else el.textContent = target;
+        }
+        requestAnimationFrame(tick);
+        counterIO.unobserve(el);
+      }
+    });
+  }, { threshold: 0.4 });
+  stats.forEach(el => counterIO.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(other => {
+        other.classList.remove('open');
+        other.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // Testimonial carousel
+  const track = document.getElementById('testiTrack');
+  const prevBtn = document.getElementById('testiPrev');
+  const nextBtn = document.getElementById('testiNext');
+  function scrollAmount(){
+    const card = track.querySelector('.testi-card');
+    return card.getBoundingClientRect().width + 2;
+  }
+  nextBtn.addEventListener('click', () => track.scrollBy({ left: scrollAmount(), behavior: 'smooth' }));
+  prevBtn.addEventListener('click', () => track.scrollBy({ left: -scrollAmount(), behavior: 'smooth' }));
+
+  // Contact form validation
+  const form = document.getElementById('contactForm');
+  const successMsg = document.getElementById('formSuccess');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let valid = true;
+    const name = document.getElementById('name');
+    const email = document.getElementById('email');
+    const phone = document.getElementById('phone');
+    const message = document.getElementById('message');
+
+    function setError(field, wrapperId, condition){
+      const wrapper = document.getElementById(wrapperId);
+      if (condition) { wrapper.classList.add('error'); valid = false; }
+      else wrapper.classList.remove('error');
+    }
+
+    setError(name, 'fieldName', name.value.trim() === '');
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    setError(email, 'fieldEmail', !emailValid);
+    setError(phone, 'fieldPhone', phone.value.trim() === '');
+    setError(message, 'fieldMessage', message.value.trim().length < 5);
+
+    if (valid) {
+      successMsg.style.display = 'block';
+      form.reset();
+      setTimeout(() => { successMsg.style.display = 'none'; }, 5000);
+    }
+  });
+</script>
+</body>
+</html>
